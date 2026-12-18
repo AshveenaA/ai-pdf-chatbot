@@ -95,10 +95,7 @@ def generate_answer(question, relevant_chunks,history, googleclient):
     )
 
     system_prompt = """
-    You are a document question-answering assistant.
-    Answer using only the provided context.
-    If the context does not contain the answer, say you don't know.
-    Always provide a clear and complete answer.
+    Answer using relevant information from either the PDF context or earlier conversation messages. User-provided facts are conversation information, not verified PDF content. If you rely on a fact the user shared, make that clear. If neither source supports an answer, say you don't know.
     """
 
     user_prompt = f"""
